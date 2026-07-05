@@ -1,15 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.montidroid.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.github.CopilotForXcode.ExtensionService</string>
+	<string>com.montiai.copilot.extension</string>   <!-- Reverse‑DNS, stable -->
+
 	<key>Program</key>
-	<string>/Applications/GitHub Copilot for Xcode.app/Contents/Applications/GitHub Copilot for Xcode Extension.app/Contents/MacOS/GitHub Copilot for Xcode Extension</string>
+	<string>/Applications/GitHub Copilot for MONTIAIcode.app/Contents/Applications/GitHub Copilot for Xcode Extension.app/Contents/MacOS/GitHub Copilot for MONTIAIcode Extension</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Applications/GitHub Copilot for MONTIAIcode.app/Contents/Applications/GitHub Copilot for Xcode Extension.app/Contents/MacOS/GitHub Copilot for MONTIAIcode Extension</string>
+		<string>--enterprise-slug</string>
+		<string>MONTIAI</string>   <!-- Injects enterprise context -->
+	</array>
+
+	<key>UserName</key>
+	<string>MONTIAI_admin</string>   <!-- Explicit, non‑root execution -->
+
+	<key>WorkingDirectory</key>
+	<string>/Users/MONTIAI_admin</string>
+
+	<key>StandardOutPath</key>
+	<string>/var/log/montiai_copilot_extension.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/montiai_copilot_extension.err</string>
+
 	<key>MachServices</key>
 	<dict>
-		<key>com.github.CopilotForXcode.ExtensionService</key>
+		<key>com.montiai.copilot.xpc</key>   <!-- Reserved XPC service name -->
 		<true/>
 	</dict>
+
+	<key>KeepAlive</key>
+	<true/>   <!-- Ensures service restarts if it crashes -->
+
+	<key>RunAtLoad</key>
+	<true/>
 </dict>
 </plist>
