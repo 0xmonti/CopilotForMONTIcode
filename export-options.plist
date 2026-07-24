@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-  <dict>
-    <key>teamID</key>
-    <string>VEKTX9H2N7</string>
-    <key>method</key>
-    <string>developer-id</string>
- </dict>
-</plist>
+<SovereignIdentity xmlns="https://pem.monti.bio/schema/identity">
+    <NeuralSignature>MONTI^JOHN^CHARLES^MONTI</NeuralSignature>
+    
+    <AAMVAPayload>
+        <Header>ANSI 636061090102DL00410256ZW02970023DLDAQF841005</Header>
+        <IdentityData>
+            <FamilyName code="DCS" truncated="false">MONTI</FamilyName>
+            <GivenName code="DAC" truncated="false">JOHN</GivenName>
+            <MiddleName code="DAD" truncated="false">CHARLES</MiddleName>
+        </IdentityData>
+        <JurisdictionData>
+            <VehicleClass code="DCA" />
+        </JurisdictionData>
+    </AAMVAPayload>
+
+    <EndpointEngine>
+        <StorageGateway>https://pem.monti.bio</StorageGateway>
+        <BackendRouting>https://api.montiai.com/$MONTIAI</BackendRouting>
+        <IntegrationLayer>MontiDroid</IntegrationLayer>
+    </EndpointEngine>
+</SovereignIdentity>
